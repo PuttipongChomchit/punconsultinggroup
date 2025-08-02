@@ -1,0 +1,59 @@
+<app-menu-admin></app-menu-admin>
+<style>
+    .table-solid {
+        border: 2px solid;
+    }
+
+    .table-solid td:not(:last-child),
+    th:not(:last-child) {
+        border-right: 2px solid black;
+    }
+
+    .table-solid tr:not(:last-child) {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+    }
+
+    .table-solid td,
+    th {
+        padding: 12px;
+        height: 100%;
+    }
+
+    table tr {
+        display: grid;
+        grid-template-columns: 1fr 20% 25%;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+</style>
+<div style="padding: 50px 1in;">
+    <div style="background-color: aqua;width: 100%;padding: 12px 1in;">
+        <div style="padding: 20px;background-color: red;font-size: larger;">
+            Project
+        </div>
+        <div style="padding: 12px;display: grid;gap: 12px;">
+            <table class="table-solid">
+                <tr style="background-color: gold;">
+                    <th>ชื่อโครงการ</th>
+                    <th>วันที่ลงประกาศ</th>
+                    <th>Active</th>
+                </tr>
+                <tr *ngFor="let item of data">
+                    <td>
+                        <p>{{item.title}}</p>
+                    </td>
+                    <td>
+                        <p>{{changeTime(item.date_now)}}</p>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-outline-dark"
+                            style="padding: 2px 12px;margin: 0 12px;width: 100px;">แก้ไข</button>
+                        <button type="button" class="btn btn-outline-danger"
+                            style="padding: 2px 12px;margin: 0 12px;width: 100px;">ลบ</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+<style>
+    .nev-bar {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 255, 0.04);
+        box-shadow: 4px 4px 22px rgba(137, 43, 226, 0.15);
+        height: 100px;
+        padding: 0 2in;
+        z-index: 999;
+        transition: all .2s;
+    }
+
+    .nev-bar #logo {
+        height: 100%;
+    }
+
+    .nev-bar #logo img {
+        height: 100%;
+    }
+
+    .nev-bar-menu {
+        /*background-color: rgba(137, 43, 226, 0.076);*/
+        width: 100%;
+        height: 100%;
+        display: flex;
+        gap: 12px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .nev-bar-menu div {
+        padding: 25px;
+    }
+
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        padding: 12px 16px;
+        z-index: 1;
+        background-color: aliceblue;
+        min-width: 160px;
+        left: 0;
+        z-index: 1;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    footer .footer-content {
+        margin: 0 3in;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    footer .footer-content div {
+        padding: 12px;
+    }
+</style>
+
+<footer style="background-color: brown;">
+    <div class="footer-content">
+        <div>
+            <h3>เกี่ยวกับเรา</h3>
+            <div>
+                <img src="../assets/img/logo.jpg" width="20%">
+            </div>
+            <div>
+                <p>
+                    P.U.N. Consultinggroup บริการให้คำปรึกษา
+                </p>
+                <p>
+                    ด้านอสังหาริมทรัพย์ ทั้งฝากซื้อ ขาย เช่า ขายฝาก จำนอง
+                </p>
+                <p>
+                    รวมถึงบริการด้านบัญชี และกฏหมาย ด้านอสังหาริมทรัพย์ ทุกประเภท
+                </p>
+            </div>
+        </div>
+        <div>
+            <h3>ติดต่อ</h3>
+            <div style="display: grid;grid-template-columns: auto 1fr;gap: 6px;">
+                <i class="fa fa-map-marker">ที่อยู่ :</i>
+                บริษัท พียูเอ็น คอลซัลติ้ง กรุ๊ป จำกัด 158/21 หมู่ 4<br>
+                ตำบลหนองป่าครั่ง, อำเภอเมืองเชียงใหม่, เชียงใหม่
+                <i class="fa fa-phone">โทรศัพท์ :</i> 052-064256
+                <i class="fa fa-envelope">อีเมล :</i> Hrpunconsultinggroup.com
+                <i class="fa fa-clock-o"></i>จันทร์ - ศุกร์: 09:00 - 18:00
+                เสาร์, อาทิต์: ปิดทำการ
+            </div>
+        </div>
+    </div>
+</footer>

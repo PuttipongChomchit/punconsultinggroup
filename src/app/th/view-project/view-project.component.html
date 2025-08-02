@@ -1,0 +1,190 @@
+<app-menu></app-menu>
+<div style="display: grid;grid-template-columns: 22% 1fr 22%;">
+    <div style="position: relative;min-height: 80vh;padding: 12px 15%;">
+        <div style="padding: 16px;position: sticky;top: 130px;background-color: brown;border-radius: 12px;">
+            <div>
+                <div class="form-group">
+                    <label for="dropdowntype" class="control-label">
+                        ห้องนอน
+                    </label>
+                    <select name="bedroom" id="bedroom" class="form-control" [(ngModel)]="item.bedroom">
+                        <option value="0">ห้องนอน</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="dropdowntype" class="control-label">
+                        ห้องน้ำ
+                    </label>
+                    <select name="bathroom" id="bathroom" class="form-control" [(ngModel)]="item.bathroom">
+                        <option value="0">ห้องน้ำ</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="dropdowntype" class="control-label">
+                        จังหวัด
+                    </label>
+                    <select name="city" id="city" class="form-control" [(ngModel)]="item.city">
+                        <option value="0">จังหวัด</option>
+                        <option *ngFor="let item of city" [value]="item.name_th">
+                            {{item.name_th}}</option>
+                    </select>
+                </div>
+
+            </div>
+            <div>
+                <div class=" form-group">
+                    <label for="dropdowntype" class="control-label">
+                        อำเภอ
+                    </label>
+                    <select name="amphoe" id="amphoe" class="form-control" [disabled]="item.city == 0"
+                        [(ngModel)]="item.amphoe">
+                        <option value="0">อำเภอ</option>
+                        <option *ngFor="let item of amphure" [value]="item.name_th">{{item.name_th}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="dropdowntype" class="control-label">
+                        ตำบล
+                    </label>
+                    <select name="district" id="district" class="form-control" [disabled]="item.amphoe == 0"
+                        [(ngModel)]="item.district">
+                        <option value="0">ตำบล</option>
+                        <option *ngFor="let item of district" [value]="item.name_th">{{item.name_th}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="dropdowntype" class="control-label">
+                        ราคาต่ำ
+                    </label>
+                    <input class="form-control" placeholder="ราคาต่ำ" [(ngModel)]="item.min">
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label for="dropdowntype" class="control-label">
+                        ราคาสูง
+                    </label>
+                    <input class="form-control" placeholder="ราคาสูง" [(ngModel)]="item.max">
+                </div>
+
+            </div>
+            <div class="form-group">
+                <button class="form-control" (click)="Submit()">ค้นหา</button>
+            </div>
+        </div>
+    </div>
+    <div style="padding: 16px 1in;display: grid;row-gap: 32px;background-color: whitesmoke;">
+        <div class="row">
+            <div style="padding-bottom: 12px;">
+                <input class="form-control" placeholder=" ค้นหา">
+            </div>
+            <div style="padding-bottom: 12px;">
+                <select name="status" id="status" class="form-control" [(ngModel)]="item.status">
+                    <option value="0">สถานะ</option>
+                    <option value="1">ขาย</option>
+                    <option value="2">เช่า</option>
+                    <option value="3">ขายและเช่า</option>
+                </select>
+            </div>
+
+            <div>
+                <select name="type" id="type" class="form-control" [(ngModel)]="item.type">
+                    <option value="0">ประเภทอสังหาริมทรัพย์</option>
+                    <option value="ap">กิจการอพาร์ทเม้นท์</option>
+                    <option value="a">ห้องอพาร์ทเม้นท์ให้เช่า</option>
+                    <option value="c">คอนโดมิเนียม</option>
+                    <option value="h">บ้าน</option>
+                    <option value="th">ทาวน์เฮ้าส์</option>
+                    <option value="l">ที่ดิน</option>
+                    <option value="ho">โฮมออฟฟิศ</option>
+                    <option value="ob">อาคารสำนักงาน</option>
+                    <option value="os">พื้นที่สำนักงาน</option>
+                    <option value="sr">โชว์รูม</option>
+                    <option value="sh">อาคารพาณิชย์</option>
+                    <option value="f">โรงงาน / โกดัง</option>
+                    <option value="ht">โรงแรม / เกสเฮ้าส์ / รีสอร์ท</option>
+                    <option value="oth">ทรัพย์สินอื่นๆ</option>
+
+                </select>
+            </div>
+        </div>
+        <div *ngFor="let e of data"
+            style="overflow: hidden;border: 1px solid;border-radius: 4px;background-color: white;">
+            <div style="position: relative;border-bottom: 1px solid black;overflow: hidden;aspect-ratio: 14/9;">
+                <img src="{{firstItem(e.files|keyvalue)}}"
+                    style="width: 100%;object-fit: contain;position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);aspect-ratio: 12/9;">
+                <p style="position: absolute;bottom: 0;right: 12px;padding: 2px 25px 0px 25px;background-color: aliceblue;border-radius: 12px;"
+                    *ngIf="e.google_map != '' && (e.district != '' || e.amphoe != '' || e.city != '')">
+                    <i class="fa fa-map-marker"></i><a href="{{e.google_map}}" target="_blank">
+                        {{e.district}}, {{e.amphoe}},
+                        {{e.city}}</a>
+                </p>
+            </div>
+            <div style="padding: 12px;">
+                <div>
+                    <p style="white-space: nowrap;overflow: hidden;width: 98%;text-overflow: ellipsis;">
+                        <b>{{e.title}}</b>
+                    </p>
+                </div>
+                <div style="display: flex;gap: 25px;">
+                    <p>(รหัสทรัพย์ : {{e.key}})</p>
+                    <p *ngIf="e.area != ''">พื้นที่ดิน {{e.area}} {{getTypeArea(e.type_area)}}</p>
+                    <p *ngIf="e.room_area != ''">พื้นที่ใช้สอย {{e.room_area}} {{getTypeArea(e.type_room_area)}}</p>
+                    <p *ngIf="e.floor != ''">จำนวนชั้น {{e.floor}} ชั้น</p>
+                </div>
+                <div style="display: flex;align-items: end;gap: 16px;">
+                    <div *ngIf="e.bedroom != ''">
+                        <i class="fa fa-bed"></i> {{e.bedroom}} ห้องนอน
+                    </div>
+                    <div *ngIf="e.bathroom != ''">
+                        <i class="fa fa-bath fa fa-shower"></i> {{e.bathroom}} ห้องน้ำ
+                    </div>
+                    <div *ngIf="e.kitchen != ''">
+                        <i class="fa fa-cutlery"></i> {{e.kitchen}} ห้องครัว
+                    </div>
+                    <div *ngIf="e.living_room != ''">
+                        <i class="fa fa-coffee"></i> {{e.living_room}} ห้องรับแขก
+                    </div>
+                    <div *ngIf="e.parking != ''">
+                        <i class="fa fa-automobile"></i> {{e.parking}} ที่จอดรถ
+                    </div>
+                    <div *ngIf="e.tv">
+                        <i class="fa fa-television"></i> {{e.tv}} เครื่อง
+                    </div>
+                    <div *ngIf="e.air">
+                        <i class="fa fa-snowflake-o"></i> {{e.air}} เครื่อง
+                    </div>
+                    <div *ngIf="e.wifi">
+                        <i class="fa fa-wifi"></i> มี Wifi
+                    </div>
+                </div>
+                <div style="background-color: rgba(0, 0, 0, 0.238);padding: 14px;">
+                    <p style="margin: 0;" *ngIf="e.price != ''">ขาย {{e.price}} บาท</p>
+                    <p style="margin: 0;" *ngIf="e.rent != ''">เช่า {{e.rent}} บาท / เดือน</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="show_more" style="height: 20px;">
+        </div>
+
+    </div>
+    <div>
+    </div>
+</div>
+<app-footer></app-footer>

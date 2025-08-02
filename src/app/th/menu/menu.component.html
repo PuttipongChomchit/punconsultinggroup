@@ -1,0 +1,141 @@
+<style>
+    .nev-bar {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        min-height: 10vh;
+        padding: 0 10%;
+        z-index: 999;
+        transition: all 0.5s linear;
+        background-color: rgba(16, 8, 120, 0.9);
+    }
+
+    .nev-bar #logo {
+        height: 100%;
+        padding: 0;
+    }
+
+    .nev-bar #logo img {
+        height: 10vh;
+    }
+
+    .navbar-nav {
+        /*background-color: rgba(137, 43, 226, 0.076);*/
+        width: 100%;
+        height: 100%;
+        display: flex;
+        gap: 12px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    @media screen and (max-width: 768px) {}
+
+
+    @media screen and (max-width: 375px) {
+        .navbar-nav .nav-item {
+            padding: 12px 6px;
+        }
+    }
+
+    .navbar-nav>div {
+        padding: 25px 16px;
+    }
+
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        padding: 12px 16px;
+        z-index: 1;
+        background-color: aliceblue;
+        min-width: 160px;
+        left: 0;
+        z-index: 1;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .filter-blur {
+        position: absolute;
+        top: 0;
+        background-color: rgb(40, 160, 160, 0.4);
+        width: 100%;
+        height: 100%;
+        filter: blur(10px);
+        z-index: -1;
+    }
+</style>
+<nav class="nev-bar navbar navbar-expand-lg navbar-light" id="menu">
+    <div id="filter" class="filter-blur">
+
+    </div>
+    <div class="navbar-brand" id="logo">
+        <img src=" ../assets/img/logo.jpg" onclick="window.location = 'th/main'">
+    </div>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="navbar-nav mr-auto">
+            <div onclick="window.location = 'th/news'" class="nav-item">
+                ข่าวสาร
+            </div>
+            <div onclick="window.location = 'th/addProject'" class="nav-item">
+                เกี่ยวกับเรา
+            </div>
+            <div onclick="window.location = 'th/addProject'" class="nav-item">
+                บริการของเรา
+            </div>
+            <div onclick="window.location = 'th/view-project'" class="nav-item">
+                รายละเอียดทรัพย์
+            </div>
+            <div onclick="window.location = 'th/addProject'" class="nav-item">
+                โครงการของบริษัท
+            </div>
+            <div onclick="window.location = 'th/contact'" class="nav-item">
+                ติดต่อเรา
+            </div>
+            <div style="display: flex;justify-content: center;align-items: center;gap: 6px;" class="nav-item">
+                <div
+                    style="border-radius: 50%;border: 2px solid rgb(66, 49, 21);position: relative;overflow: hidden;width: 30px;height: 30px;background-color: #ccc;">
+                    <img src="../assets/img/th_flag.png" height="26px" onclick="window.location = 'th/main'"
+                        style="position: absolute;top: 50%;left: 50%;transform: translate(-50%,-50%);">
+                </div>
+                <div
+                    style="border-radius: 50%;border: 2px solid rgb(66, 49, 21);position: relative;overflow: hidden;width: 30px;height: 30px;background-color: #ccc;">
+                    <img src="../assets/img/uk_flag.png" height="26px" onclick="window.location = 'en/main'"
+                        style="position: absolute;top: 50%;left: 50%;transform: translate(-50%,-50%);">
+                </div>
+            </div>
+            <!--div class="dropdown">
+            <span>
+                <input type="hidden" #language value="ไทย - TH">
+                {{language.value}} <i class="fa fa-angle-down"></i>
+            </span>
+            <ul class="dropdown-content"
+                style="background-color: #eee;border: 1px solid rgba(0, 0, 0, 0.411);box-shadow: 0px 6px 12px black;color: #000;">
+                <li (click)="language.value = 'ไทย - TH'" onclick="window.location = 'th/main'"
+                    *ngIf="language.value != 'ไทย - TH'" style="list-style-type: none;">
+                    <img src="../assets/img/th_flag.png" height="40px"> ไทย - TH
+                </li>
+                <li (click)="language.value = 'Englist - EN'" onclick="window.location = 'en/main'"
+                    *ngIf="language.value != 'Englist - EN'" style="list-style-type: none;">
+                    <img src="../assets/img/uk_flag.png" style="height: 40px;"> Englist - EN
+                </li>
+            </ul>
+        </div-->
+        </div>
+    </div>
+</nav>

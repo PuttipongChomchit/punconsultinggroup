@@ -1,0 +1,471 @@
+<app-menu-admin></app-menu-admin>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12 col-md-12">
+            <div class="single-add-property">
+                <div class="row p-2">
+                    <div class="col-md-12">
+                        <h3 style="color: #FF8300;">รายละเอียดทรัพย์สินและราคา</h3>
+                        <h6>กรุณากรอกรายละเอียดทรัพย์สินของคุณในแบบฟอร์มด้านล่างหรือติดต่อเราได้ที่</h6>
+                    </div>
+                    <hr>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="title" class="control-label" style="padding-bottom: 10px;">
+                                หัวข้อทรัพย์สิน
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="title" type="text" id="title" class="form-control"
+                                    placeholder="กรอกหัวข้อทรัพย์สิน" [(ngModel)]="file.title">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row p-2">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="description" class="control-label" style="padding-bottom: 10px;">
+                                รายละเอียดทรัพย์สิน
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <textarea name="description" rows="2" cols="20" id="description" class="form-control"
+                                    placeholder="อธิบายรายละเอียดทรัพย์สินของคุณ" style="height: 204px;"
+                                    [(ngModel)]="file.description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row p-2">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="dropdownmissdcall" class="control-label" style="padding-bottom: 10px;">
+                                สถานะ
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <select name="status" id="status" class="form-control" [(ngModel)]="file.status">
+                                    <option value="0">สถานะ</option>
+                                    <option value="1">ขาย</option>
+                                    <option value="2">เช่า</option>
+                                    <option value="3">ขายและเช่า</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="dropdowntype" class="control-label" style="padding-bottom: 10px;">
+                                ประเภททรัพย์สิน
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <select name="type" id="type" class="form-control" [(ngModel)]="file.type">
+                                    <option value="0">ประเภททรัพย์สิน</option>
+                                    <option value="ap">กิจการอพาร์ทเม้นท์</option>
+                                    <option value="a">ห้องอพาร์ทเม้นท์ให้เช่า</option>
+                                    <option value="c">คอนโดมิเนียม</option>
+                                    <option value="h">บ้าน</option>
+                                    <option value="th">ทาวน์เฮ้าส์</option>
+                                    <option value="l">ที่ดิน</option>
+                                    <option value="ho">โฮมออฟฟิศ</option>
+                                    <option value="ob">อาคารสำนักงาน</option>
+                                    <option value="os">พื้นที่สำนักงาน</option>
+                                    <option value="sr">โชว์รูม</option>
+                                    <option value="sh">อาคารพาณิชย์</option>
+                                    <option value="f">โรงงาน / โกดัง</option>
+                                    <option value="ht">โรงแรม / เกสเฮ้าส์ / รีสอร์ท</option>
+                                    <option value="oth">ทรัพย์สินอื่นๆ</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="price" class="control-label" style="padding-bottom: 10px;">
+                                ราคาขาย
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="price" type="text" id="price" class="form-control" placeholder="บาท"
+                                    [(ngModel)]="file.price">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="rent" class="control-label" style="padding-bottom: 10px;">
+                                ราคาเช่า
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="rent" type="text" id="rent" class="form-control" placeholder="บาท/เดือน"
+                                    [(ngModel)]="file.rent">
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row p-2">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="area" class="control-label" style="padding-bottom: 10px;">
+                                พื้นที่ดิน
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="area" type="text" id="area" class="form-control" placeholder="Area"
+                                    [(ngModel)]="file.area">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="type_area" class="control-label" style="padding-bottom: 10px;">
+                                หน่วยวัด
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <select name="type_area" id="type_area" class="form-control"
+                                    [(ngModel)]="file.type_area">
+                                    <option value="0">ประเภท</option>
+                                    <option value="1">ตร.ม.</option>
+                                    <option value="2">ตร.ว.</option>
+                                    <option value="3">ไร่</option>
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="room_area" class="control-label" style="padding-bottom: 10px;">
+                                พื้นที่ห้อง
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="room_area" type="text" id="room_area" class="form-control"
+                                    placeholder="พื้นที่ห้อง" [(ngModel)]="file.room_area">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="type_room_area" class="control-label" style="padding-bottom: 10px;">
+                                หน่วยวัด
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <select name="type_room_area" id="type_room_area" class="form-control"
+                                    [(ngModel)]="file.type_room_area">
+                                    <option value="0">หน่วยวัด</option>
+                                    <option value="1">ตร.ม.</option>
+                                    <option value="2">ตร.ว.</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <label for="floor" class="control-label" style="padding-bottom: 10px;">
+                                ชั้นที่
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="floor" type="text" id="floor" class="form-control" placeholder="ชั้นที่"
+                                    [(ngModel)]="file.floor">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="project" class="control-label" style="padding-bottom: 10px;">
+                                เจ้าของโครงการ
+                            </label>
+                            <div style="padding-bottom: 10px;">
+                                <input name="project" type="text" id="project" class="form-control"
+                                    placeholder="โครงการ" [(ngModel)]="file.project">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="ContentPlaceHolder1_UpdatePanel5">
+
+                <div class="single-add-property">
+                    <div class="row p-2">
+                        <div class="col-md-12">
+                            <h3 style="color: #FF8300;">สถานที่ตั้งทรัพย์สิน</h3>
+                        </div>
+                        <hr>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="address" class="control-label" style="padding-bottom: 10px;">
+                                    ที่อยู่
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="address" type="text" id="address" class="form-control"
+                                        placeholder="ที่อยู่" [(ngModel)]="file.address">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="moo" class="control-label" style="padding-bottom: 10px;">
+                                    หมู่ที่
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="moo" type="text" id="moo" class="form-control" placeholder="หมู่ที่"
+                                        [(ngModel)]="file.moo">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="road" class="control-label" style="padding-bottom: 10px;">
+                                    ซอย
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="road" type="text" id="road" class="form-control" placeholder="ซอย"
+                                        [(ngModel)]="file.road">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="google_map" class="control-label" style="padding-bottom: 10px;">
+                                    Google map
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="google_map" type="text" id="google_map" class="form-control"
+                                        placeholder="Google map" [(ngModel)]="file.google_map">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="city" class="control-label" style="padding-bottom: 10px;">
+                                    จังหวัด
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="city" type="text" id="city" class="form-control" placeholder="จังหวัด"
+                                        [(ngModel)]="file.city">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="amphoe" class="control-label" style="padding-bottom: 10px;">
+                                    เขต
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="amphoe" type="text" id="amphoe" class="form-control"
+                                        placeholder="อำเภอ" [(ngModel)]="file.amphoe">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="district" class="control-label" style="padding-bottom: 10px;">
+                                    ตำบล
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="district" type="text" id="district" class="form-control"
+                                        placeholder="ตำบล" [(ngModel)]="file.district">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="postal_code" class="control-label" style="padding-bottom: 10px;">
+                                    รหัสไปรษณีย์
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="postal_code" type="text" id="postal_code" class="form-control"
+                                        placeholder="รหัสไปรษณีย์" [(ngModel)]="file.postal_code">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="ContentPlaceHolder1_UpdatePanel5">
+
+                <div class="single-add-property">
+                    <div class="row p-2">
+                        <div class="col-md-12">
+                            <h3 style="color: #FF8300;">รายการภายในบ้าน</h3>
+                        </div>
+                        <hr>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="bedroom" class="control-label" style="padding-bottom: 10px;">
+                                    ห้องนอน
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="bedroom" type="text" id="bedroom" class="form-control"
+                                        placeholder="ห้องนอน" [(ngModel)]="file.bedroom">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="bathroom" class="control-label" style="padding-bottom: 10px;">
+                                    ห้องน้ำ
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="bathroom" type="text" id="bathroom" class="form-control"
+                                        placeholder="ห้องน้ำ" [(ngModel)]="file.bathroom">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="kitchen" class="control-label" style="padding-bottom: 10px;">
+                                    ห้องครัว
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="kitchen" type="text" id="kitchen" class="form-control"
+                                        placeholder="ห้องครัว" [(ngModel)]="file.kitchen">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="living_room" class="control-label" style="padding-bottom: 10px;">
+                                    ห้องรับแขก
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="living_room" type="text" id="living_room" class="form-control"
+                                        placeholder="ห้องรับแขก" [(ngModel)]="file.living_room">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="parking" class="control-label" style="padding-bottom: 10px;">
+                                    ที่จอดรถ
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="parking" type="text" id="parking" class="form-control"
+                                        placeholder="ที่จอดรถ" [(ngModel)]="file.parking">
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+            <div id="ContentPlaceHolder1_UpdatePanel5">
+                <div class="single-add-property">
+                    <div class="row p-2">
+                        <div class="col-md-12">
+                            <h3 style="color: #FF8300;">อุปกรณ์เครื่องใช้ในบ้าน</h3>
+                        </div>
+                        <hr>
+
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="tv" class="control-label" style="padding-bottom: 10px;">
+                                    ทีวี
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="tv" type="text" id="tv" class="form-control" placeholder="ทีวี"
+                                        [(ngModel)]="file.tv">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="air" class="control-label" style="padding-bottom: 10px;">
+                                    แอร์
+                                </label>
+                                <div style="padding-bottom: 10px;">
+                                    <input name="air" type="text" id="air" class="form-control" placeholder="แอร์"
+                                        [(ngModel)]="file.air">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <label for="wifi" class="control-label" style="padding-bottom: 10px;">
+                                        Wi-Fi
+                                    </label>
+                                    <div style="padding-bottom: 10px;">
+                                        <label class="form-check-label" for="wifi">
+                                            <input type="checkbox" class="form-check-input" id="wifi"
+                                                [(ngModel)]="file.wifi"> Wifi
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div id="ContentPlaceHolder1_UpdatePanel5">
+                <div class="single-add-property">
+                    <div class="row p-2">
+                        <div class="col-md-12">
+                            <h3 style="color: #FF8300;">สถานที่ใกล้เคียง</h3>
+                        </div>
+                        <hr>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div style="padding-bottom: 10px;">
+                                    <textarea name="nearby_places" rows="2" cols="20" id="nearby_places"
+                                        class="form-control" placeholder="อธิบายรายละเอียดทรัพย์สินของคุณ"
+                                        style="height: 204px;" [(ngModel)]="file.nearby_places"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="ContentPlaceHolder1_UpdatePanel5">
+                <div class="single-add-property">
+                    <div class="row p-2">
+                        <div class="col-md-12">
+                            <h3 style="color: #FF8300;">ไฟล์รูปภาพ</h3>
+                        </div>
+                        <hr>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div style="padding-bottom: 10px;" id="files">
+                                    <input type="file" class="form-control" (change)="onChange($event)" name="file"
+                                        accept="image/*"><!--multiple="multiple" [(ngModel)]="file.files"-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-property-button">
+                <div class="row p-2">
+                    <div class="col-md-12">
+                        <div class="property-submit-button">
+
+                            <input type="submit" name="ctl00$ContentPlaceHolder1$BtnSubmit" value="บันทึก"
+                                id="ContentPlaceHolder1_BtnSubmit"
+                                style="color:White;background-color:#FF6600;height:50px;width:200px;"
+                                (click)="upload()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

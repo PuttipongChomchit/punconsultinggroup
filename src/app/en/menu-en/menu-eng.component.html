@@ -1,0 +1,112 @@
+<style>
+    .nev-bar {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 255, 0.04);
+        box-shadow: 4px 4px 22px rgba(137, 43, 226, 0.15);
+        height: 100px;
+        padding: 0 2in;
+        z-index: 999;
+        transition: all .2s;
+    }
+
+    .nev-bar #logo {
+        height: 100%;
+    }
+
+    .nev-bar #logo img {
+        height: 100%;
+    }
+
+    .nev-bar-menu {
+        /*background-color: rgba(137, 43, 226, 0.076);*/
+        width: 100%;
+        height: 100%;
+        display: flex;
+        gap: 12px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .nev-bar-menu div {
+        padding: 25px;
+    }
+
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        padding: 12px 16px;
+        z-index: 1;
+        background-color: aliceblue;
+        min-width: 160px;
+        left: 0;
+        z-index: 1;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    footer .footer-content {
+        margin: 0 3in;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    footer .footer-content div {
+        padding: 12px;
+    }
+</style>
+<div class="nev-bar" id="menu">
+    <div id="logo">
+        <img src=" ../assets/img/logo.jpg" onclick="window.location = 'eng/main'">
+    </div>
+    <div class="nev-bar-menu">
+        <div onclick="window.location = 'eng/addProject'">
+            News
+        </div>
+        <div onclick="window.location = 'eng/addProject'">
+            About Me
+        </div>
+        <div onclick="window.location = 'eng/addProject'">
+            บริการของเรา
+        </div>
+        <div onclick="window.location = 'eng/view-project'">
+            รายละเอียดทรัพย์
+        </div>
+        <div onclick="window.location = 'eng/addProject'">
+            Add Project
+        </div>
+        <div onclick="window.location = 'eng/addProject'">
+            P.U.N. Projects
+        </div>
+        <div style="background-color: yellow;">
+            Contact
+        </div>
+        <div class="dropdown">
+            <span>
+                <input type="hidden" #language value="Englist">
+                {{language.value}}
+            </span>
+            <ul class="dropdown-content">
+                <li (click)="language.value = 'ไทย'" onclick="window.location = 'th/main'"
+                    *ngIf="language.value != 'ไทย'" style="list-style-type: none;">
+                    <img src="../assets/img/th_flag.png" height="40px"> ไทย
+                </li>
+                <li (click)="language.value = 'Englist'" onclick="window.location = 'eng/main'"
+                    *ngIf="language.value != 'Englist'" style="list-style-type: none;">
+                    <img src="../assets/img/uk_flag.png" style="height: 40px;"> Englist
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

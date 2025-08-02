@@ -1,0 +1,102 @@
+<style>
+    .fa {
+        font-size: medium;
+    }
+
+    .fa-map-marker {
+        font-size: 23px;
+        /*color: red;
+        
+        filter: drop-shadow(2px 2px 1px black);*/
+    }
+
+    .fa-phone {
+        font-size: 20px;
+        /*
+        color: rgb(37, 37, 191);
+        
+        filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.5));*/
+    }
+
+    .fa-envelope {
+        font-weight: 900;
+    }
+
+    .fa-clock-o {
+        font-weight: 100;
+    }
+
+    footer {
+        background-color: #101010;
+        color: #eee;
+        border-top: #726e75 solid 4px;
+    }
+
+    footer .footer-content {
+        margin: 0 15%;
+        padding-top: 25px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    @media screen and (max-width: 600px) {
+        footer .footer-content {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    footer .footer-content div {
+        padding: 12px;
+    }
+
+    footer i {
+        display: grid;
+        align-items: center;
+        justify-content: center;
+        color: #eee;
+        background-color: #333;
+        border-radius: 100%;
+        padding: 4px;
+        aspect-ratio: 1;
+        width: 32px;
+    }
+
+    footer h3 {
+        color: #f2d73b;
+        /*color: #111;*/
+    }
+</style>
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>เกี่ยวกับเรา</h3>
+            <div>
+                <img src="../assets/img/logo.jpg" width="20%">
+            </div>
+            <div>
+                <p>
+                    P.U.N. Consultinggroup บริการให้คำปรึกษา
+                </p>
+                <p>
+                    ด้านอสังหาริมทรัพย์ ทั้งฝากซื้อ ขาย เช่า ขายฝาก จำนอง
+                </p>
+                <p>
+                    รวมถึงบริการด้านบัญชี และกฏหมาย ด้านอสังหาริมทรัพย์ ทุกประเภท
+                </p>
+            </div>
+        </div>
+        <div>
+            <h3>ติดต่อ</h3>
+            <div
+                style="display: grid;grid-template-columns: auto 1fr;gap: 6px;align-items: center;justify-content: center;row-gap: 12px;">
+                <i class="fa fa-map-marker"></i>
+                <span>บริษัท พียูเอ็น คอลซัลติ้ง กรุ๊ป จำกัด 158/21 หมู่ 4</span><span></span>
+                <span>ตำบลหนองป่าครั่ง, อำเภอเมืองเชียงใหม่, เชียงใหม่</span>
+                <i class="fa fa-phone"></i> 052-064256
+                <i class="fa fa-envelope"></i> prapan_2013@hotmail.com
+                <i class="fa fa-clock-o"></i>จันทร์ - ศุกร์: 09:00 - 18:00
+                เสาร์, อาทิต์: ปิดทำการ
+            </div>
+        </div>
+    </div>
+</footer>

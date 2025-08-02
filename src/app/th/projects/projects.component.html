@@ -1,0 +1,243 @@
+<style>
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 8px 0;
+    }
+
+    svg.material-icons {
+        height: 24px;
+        width: auto;
+    }
+
+    svg.material-icons:not(:last-child) {
+        margin-right: 8px;
+    }
+
+    .card svg.material-icons path {
+        fill: #888;
+    }
+
+    .card {
+        all: unset;
+        border-radius: 4px;
+        border: 1px solid #eee;
+        background-color: #38373d;
+        color: #eee;
+        padding: 6px 18px;
+        transition: all 0.2s ease-in-out;
+        line-height: 24px;
+    }
+
+    @media screen and (max-width: 620px) {
+        .card {
+            padding: 4px 10px;
+        }
+    }
+
+    .active {
+        background-color: #111;
+    }
+
+
+    .card-container {
+        padding: 12px 0 12px 12px;
+        display: flex;
+        gap: 6px;
+    }
+
+    .card-container .card:not(:last-child) {
+        margin-right: 0;
+    }
+
+    .card-container .card:not(.highlight-card) {
+        cursor: pointer;
+    }
+
+    .card-container .card:not(.highlight-card):hover {
+        background-color: #111;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-container .card:not(.highlight-card):hover .material-icons path {
+        fill: rgb(105, 103, 103);
+    }
+
+    .card.highlight-card {
+        background-color: #1976d2;
+        color: white;
+        font-weight: 600;
+        border: none;
+        width: auto;
+        min-width: 30%;
+        position: relative;
+    }
+
+    .card.card.highlight-card span {
+        margin-left: 60px;
+    }
+
+    .terminal {
+        position: relative;
+        width: 80%;
+        max-width: 600px;
+        border-radius: 6px;
+        padding-top: 45px;
+        margin-top: 8px;
+        overflow: hidden;
+        background-color: rgb(15, 15, 16);
+    }
+
+    .terminal::before {
+        content: "\2022 \2022 \2022";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: rgb(58, 58, 58);
+        color: #c2c3c4;
+        width: 100%;
+        font-size: 2rem;
+        line-height: 0;
+        padding: 14px 0;
+        text-indent: 4px;
+    }
+
+    .terminal pre {
+        font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+        color: white;
+        padding: 0 1rem 1rem;
+        margin: 0;
+    }
+
+    .container_project {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        padding: 18px;
+        background-color: #ededed;
+    }
+
+    @media screen and (max-width: 1024px) {
+        .container_project {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media screen and (max-width: 620px) {
+        .container_project {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .project {
+        all: unset;
+        transition: all 0.2s ease-in-out;
+        line-height: 24px;
+        box-shadow: 0 0 4px black;
+    }
+
+    .project:hover {
+        transform: translate3d(0, -5px, 50px);
+        box-shadow: 0 2px 17px rgba(0, 0, 0, 0.35);
+    }
+
+    .view-more {
+        border: 2px solid #111;
+        color: #111;
+        background-color: #fff;
+        border-radius: 4px;
+    }
+
+    .view-more:hover {
+        transition: all 0.3s;
+        color: #fff;
+        background-color: #111;
+    }
+</style>
+<div style="padding: 25px;margin: 0 10%;background-color: #f8f8f8;">
+
+    <div style="background-color: whitesmoke;border-radius: 12px;overflow: hidden;">
+        <div class="card-container" style="background-color: #2d2c32;">
+            <button class="card" (click)="selectType('all')">
+                <span>All</span>
+            </button>
+            <button class="card" (click)="selectType('c')">
+                <span>คอนโด</span>
+            </button>
+            <button class="card" (click)="selectType('h')">
+                <span>บ้านเดี่ยว</span>
+            </button>
+            <button class="card" (click)="selectType('th')">
+                <span>ทาวน์เฮ้าส์</span>
+            </button>
+            <button class="card" (click)="selectType('l')">
+                <span>ที่ดิน</span>
+            </button>
+            <button class="card" (click)="selectType('sr')">
+                <span>โชว์รูม</span>
+            </button>
+        </div>
+        <div class="container_project">
+
+            <div class="project" style="border-radius: 12px;overflow: hidden;background-color: white;"
+                *ngFor="let data of data_show;" (click)="getLink(data.key)">
+
+                <!--div style="height: 280px;width: 100%;background-color: #ccc;">
+                    <app-image-loader imageSource="{{firstItem(data.files|keyvalue)}}" heightSource="280px"
+                        widthSource="100%" styleSource="object-fit : cover;"></app-image-loader>
+                </div-->
+                <img src="{{firstItem(data.files|keyvalue)}}" width="100%"
+                    style="object-fit : cover;aspect-ratio: 16/9;">
+
+                <div style="padding: 12px;">
+                    <div style="background-color: greenyellow;padding: 0 12px;border-radius: 12px;width: fit-content;"
+                        *ngIf="data.google_map != '' && (data.district != '' || data.amphoe != '' || data.city != '')">
+                        <p>
+                            <i class="fa fa-map-marker"></i>
+                            {{data.district}}, {{data.amphoe}},
+                            {{data.city}}
+                        </p>
+                    </div>
+                    <div class="title">
+                        <h5 style="line-height: 1.5;font-weight: 600;">
+                            {{data.title}}
+                        </h5>
+                    </div>
+                    <div style="display: grid;padding: 12px;background-color: aliceblue;gap: 12px;">
+                        <p *ngIf="data.price != ''"
+                            style="margin: 0;font-weight: 600;font-size: larger;width: 100%;color: red;">
+                            ขาย {{data.price}} บาท
+                        </p>
+                        <p *ngIf="data.rent != ''" style="margin: 0;font-weight: 600;font-size: larger;">
+                            เช่า {{data.rent}} บาท / เดือน
+                        </p>
+                    </div>
+                    <div style="display: flex;gap: 20px;padding: 12px 4px;">
+                        <!--p *ngIf="data.key != ''">(รหัสทรัพย์ : {{data.key}})</p-->
+                        <p *ngIf="data.type_area != ''">พื้นที่ดิน {{data.area}} {{getTypeArea(data.type_area)}}</p>
+                        <p *ngIf="data.type_room_area != ''">พื้นที่ใช้สอย {{data.room_area}}
+                            {{getTypeArea(data.type_room_area)}}</p>
+                        <p *ngIf="data.floor != ''">จำนวนชั้น {{data.floor}} ชั้น</p>
+                    </div>
+                    <div style="background-color: rgba(127, 130, 144, 0.07);padding: 12px;border-radius: 0 0 12px 12px">
+                        <pre style="overflow: hidden;height: 197px;word-break: break-all;line-height: 20px;
+                              display: -webkit-box;box-orient: vertical;
+                            ">{{data.description}}</pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div
+            style="display: grid;justify-content: center;align-items: center;background-color: #ededed;padding-bottom: 4px;">
+            <button type="button" class="view-more" style="padding: 8px 14px;"
+                onclick="window.location = 'th/view-project'">ดูเพิ่มเติม</button>
+        </div>
+    </div>
+
+</div>

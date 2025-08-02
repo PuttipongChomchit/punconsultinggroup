@@ -1,0 +1,180 @@
+<style>
+    :host {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        font-size: 14px;
+        color: #333;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 8px 0;
+    }
+
+    svg.material-icons {
+        height: 24px;
+        width: auto;
+    }
+
+    svg.material-icons:not(:last-child) {
+        margin-right: 8px;
+    }
+
+    .card svg.material-icons path {
+        fill: #888;
+    }
+
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    .card {
+        all: unset;
+        border-radius: 4px;
+        border: 1px solid #eee;
+        background-color: #fafafa;
+        height: 40px;
+        width: 200px;
+        margin: 0 8px 16px;
+        padding: 16px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.2s ease-in-out;
+        line-height: 24px;
+    }
+
+    .card-container .card:not(:last-child) {
+        margin-right: 0;
+    }
+
+    .card.card-small {
+        height: 16px;
+        width: 168px;
+    }
+
+    .card-container .card:not(.highlight-card) {
+        cursor: pointer;
+    }
+
+    .card-container .card:not(.highlight-card):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-container .card:not(.highlight-card):hover .material-icons path {
+        fill: rgb(105, 103, 103);
+    }
+
+    .card.highlight-card {
+        background-color: #1976d2;
+        color: white;
+        font-weight: 600;
+        border: none;
+        width: auto;
+        min-width: 30%;
+        position: relative;
+    }
+
+    .card.card.highlight-card span {
+        margin-left: 60px;
+    }
+
+    .terminal {
+        position: relative;
+        width: 80%;
+        max-width: 600px;
+        border-radius: 6px;
+        padding-top: 45px;
+        margin-top: 8px;
+        overflow: hidden;
+        background-color: rgb(15, 15, 16);
+    }
+
+    .terminal::before {
+        content: "\2022 \2022 \2022";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: rgb(58, 58, 58);
+        color: #c2c3c4;
+        width: 100%;
+        font-size: 2rem;
+        line-height: 0;
+        padding: 14px 0;
+        text-indent: 4px;
+    }
+
+    .terminal pre {
+        font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+        color: white;
+        padding: 0 1rem 1rem;
+        margin: 0;
+    }
+</style>
+<app-menu-eng></app-menu-eng>
+<div
+    style="width: 100vw;height: 100vh;overflow: hidden;position: relative;box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.632);top: 0;">
+    <img src="../assets/img/background-eng.jpg"
+        style="position: absolute;width: 100%;object-fit : cover;aspect-ratio: 16 / 9;top: 50%;left: 50%;transform: translate(-50%,-50%);z-index: -1;">
+</div>
+<div style="padding: 10px;">
+    บริษัท พี.ยู.เอ็น. คอลซัลติ้งกรุ๊ป จำกัด เป็นบริษัทที่ให้บริการด้านอสังหาริมทรัพย์ทุกประเภท โดยเน้นการบริการ
+    โดยบุคลากรที่มีคุณภาพ และความเชียวชาญ ด้านอสังหาริมทรัพย์
+</div>
+
+<input type="hidden" #selection>
+<div class="card-container">
+    <button class="card card-small" (click)="selection.value = 'component'" tabindex="0">
+        <svg class="material-icons" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+        <span>New Component</span>
+    </button>
+    <button class="card card-small" (click)="selection.value = 'component'" tabindex="0">
+        <svg class="material-icons" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+        <span>New Component</span>
+    </button>
+</div>
+<!--app-projects></app-projects-->
+<div style="display: grid;grid-template-columns: 1fr 1fr;padding: 0 2in;gap: 30px;">
+    <div style="padding: 25px;border: 1px solid rgba(0, 0, 0, 0.149);">
+        <h1 style="margin-bottom: 25px;">ที่ตั้งบริษัท</h1>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3776.989775832509!2d99.02185107519848!3d18.7986089823497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDQ3JzU1LjAiTiA5OcKwMDEnMjcuOSJF!5e0!3m2!1sth!2sth!4v1710573973355!5m2!1sth!2sth"
+            width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+    <div style="padding: 25px;border: 1px solid rgba(0, 0, 0, 0.149);">
+        <h1 style="margin-bottom: 25px;">ติดต่อ</h1>
+        <div style="display: grid;grid-template-columns: auto 1fr;gap: 6px;">
+            <i class="fa fa-map-marker">ที่อยู่ :</i>
+            บริษัท พียูเอ็น คอลซัลติ้ง กรุ๊ป จำกัด 158/21 หมู่ 4<br>
+            ตำบลหนองป่าครั่ง, อำเภอเมืองเชียงใหม่, เชียงใหม่
+            <i class="fa fa-phone">โทรศัพท์ :</i> 052-064256
+            <i class="fa fa-envelope">อีเมล :</i> Hrpunconsultinggroup.com
+            <i class="fa fa-clock-o"></i>จันทร์ - ศุกร์: 09:00 - 18:00
+            เสาร์, อาทิต์: ปิดทำการ
+        </div>
+    </div>
+</div>
+<div style="position: fixed;right: 0;bottom: 0;margin: 25px 36px;">
+    <i id="topnow" class="fa fa-chevron-up" style="background-color: rgba(255, 255, 255, 0.853);
+        padding: 18px;font-size: 25px;border-radius: 50%;border: 1px solid black;
+        box-shadow: 0 0 5px black;" (click)="topnow()"></i>
+</div>
+<app-footer-eng></app-footer-eng>
